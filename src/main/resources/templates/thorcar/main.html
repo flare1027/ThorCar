@@ -1,0 +1,568 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en"
+     xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>ThorCar</title>
+
+<link rel="stylesheet" type="text/css" href="https://carmore.kr/home/css/styles.bundle.css?8341415e5d1784eb0583"/>
+<link rel="stylesheet" type="text/css" href="https://carmore.kr/home/css/styles.bundle.css?da88f0b72db384d6084d"/>
+<link rel="stylesheet" type="text/css" href="https://carmore.kr/home/css/styles.bundle.css?6cf12188f920809f5aa6"/>
+<link rel="stylesheet" type="text/css" href="https://carmore.kr/home/css/styles.bundle.css?d1daf2af0238cb2b93dd"/>
+
+<script type="text/javascript" src="js/slideshow1.js"></script>
+<link rel="stylesheet" type="text/css" href="css/style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.0.1/css/tempusdominus-bootstrap-4.min.css" />
+
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" />  
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>  
+<script src="http://code.jquery.com/ui/1.8.18/jquery-ui.min.js"></script> 
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="//code.jquery.com/ui/1.13.0/themes/base/jquery-ui.css">
+
+<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+<script src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>
+
+<script type="text/javascript">
+   	function newPop(){
+      	window.open('child.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+   	}
+   	function seoul(){
+    	window.open('seoul.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+	}
+   	function incheon(){
+    	window.open('incheon.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+	}
+   	function jeju(){
+    	window.open('jeju.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+	}
+   	function busan(){
+    	window.open('busan.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+	}
+   	function kangwon(){
+    	window.open('kangwon.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+	}
+   	function daegu(){
+    	window.open('daegu.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+	}
+   	function gwangju(){
+    	window.open('gwangju.action','','width=1000,height=500,scrollbars=yes,left=200,top=50');
+	}
+   	
+</script>
+
+<style>
+
+.ui-datepicker{ font-size: 15px; width: 250px; background:white; }
+.ui-widget-header{background:salmon}
+.ui-datepicker-title{color:white}
+.ui-datepicker select.ui-datepicker-month{ width:30%; font-size: 11px; }
+.ui-datepicker select.ui-datepicker-year{ width:40%; font-size: 11px; }
+
+</style>
+</head>
+
+<body>
+<header th:replace="thorcar/header::headerFragment"></header>
+
+   <div class="pc-mobile-header-container index-page">
+      <!--중간 큰 사진 부분 추후에 부트스트랩으로 수정예정  -->
+      <section class="index-container-first-section opacity-0 animated-fadein" id="js_section_main_banner" >
+         <div class="slideshow-container">
+
+               <!-- Full-width images with number and caption text -->
+              <div class="mySlides fade">
+                 <img src="mainimages/main_ev6_kv_pc.jpg" style="width: 100%">
+               </div>
+
+               <div class="mySlides fade">
+                 <img src="mainimages/main_k8_210408_w.jpg" style="width: 100%">
+               </div>
+
+               <div class="mySlides fade">
+                 <img src="mainimages/main_Stinger_kv_pc.jpg" style="width: 100%">
+               </div>
+      
+             <div class="mySlides fade">
+                 <img src="mainimages/main_the_all_new_sportage_kv_pc_20210716.jpg" style="width: 100%">
+             </div>
+         
+               <div class="mySlides fade">
+                 <img src="mainimages/Main-KV_K9.jpg" style="width: 100%">
+             </div>
+         
+            <div class="mySlides fade">
+               <img src="mainimages/Main-KV.jpg" style="width:100%">
+            </div>
+               
+            <!-- Next and previous buttons -->
+            <a class="prev" onclick="moveSlides(-1)">&#10094;</a>
+            <a class="next" onclick="moveSlides(1)">&#10095;</a>
+               
+             </div>
+             <br/>
+         
+             <!-- The dots/circles -->
+             <div style="text-align:center">
+               <span class="dot" onclick="currentSlide(0)"></span>
+               <span class="dot" onclick="currentSlide(1)"></span>
+               <span class="dot" onclick="currentSlide(2)"></span>
+               <span class="dot" onclick="currentSlide(3)"></span>
+               <span class="dot" onclick="currentSlide(4)"></span>
+               <span class="dot" onclick="currentSlide(5)"></span>
+             </div>
+      </section>   
+      
+            
+      <!--중간 큰 사진 부분 아래 차량검색부분  -->
+      <section class="index-container-search opacity-0 animated-fadein" id="js_index_section_search" style="display: block; top: 290px; !important">
+         <form action="/searchCar_ok.action" method="post" id="searchcargogo" name="pform">      
+            <div class="d-flex justify-content-center">
+               <div class="index-box-search">
+                  <nav class="nav nav-classic nav-borderless" id="js_main_search_nav">
+                     <li class="nav-item text-center">
+                        <div class="js-index-tab-rent-type nav-link clickable active" data-type="1" style="background-color:white;">단기렌트</div>
+                     </li>
+                  </nav>
+                  <div class="row mt-3">
+                     <div class="col-lg-6">
+                        <div class="form-group mb-0">
+                           <div class="dc-flex align-items-center justify-content-start mb-2">
+                              <img class="icon mr-2" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNSIgaGVpZ2h0PSIyNSIgdmlld0JveD0iMCAwIDI1IDI1Ij4KICA8ZyBmaWxsPSIjRDRENEQ0Ij4KICAgIDxwYXRoIGQ9Ik0xNy40NjQ2NTUsMTkuNjYxNjgyNSBDMTYuNDk2NjUyLDIwLjY0NzYxMTUgMTUuNDYyMzQwNCwyMS41NDU4Mjk1IDE0LjQyNzcxNzksMjIuMzQwNzg3OSBDMTQuMDY1MDI4NiwyMi42MTk0NjI1IDEzLjcyNzU2NSwyMi44NjU3NjY5IDEzLjQyMzU5ODgsMjMuMDc3NTk1MiBDMTMuMjM4MzYyOCwyMy4yMDY2ODI2IDEzLjEwMzM4ODEsMjMuMjk2ODg1IDEzLjAyNjk2NTIsMjMuMzQ2MDQ2IEMxMi43MDc4NjA3LDIzLjU1MTMxNzggMTIuMjkyMTM5MywyMy41NTEzMTc4IDExLjk3MzAzNDgsMjMuMzQ2MDQ2IEMxMS44OTY2MTE5LDIzLjI5Njg4NSAxMS43NjE2MzcyLDIzLjIwNjY4MjYgMTEuNTc2NDAxMiwyMy4wNzc1OTUyIEMxMS4yNzI0MzUsMjIuODY1NzY2OSAxMC45MzQ5NzE0LDIyLjYxOTQ2MjUgMTAuNTcyMjgyMSwyMi4zNDA3ODc5IEM5LjUzNzY1OTYzLDIxLjU0NTgyOTUgOC41MDMzNDgwMSwyMC42NDc2MTE1IDcuNTM1MzQ0OTUsMTkuNjYxNjgyNSBDNC43MTIyODE0OSwxNi43ODYzNDAxIDMsMTMuNzU3MzA0MSAzLDEwLjY2NjY2NjUgQzMuMDAwMDAwMDgsNS42MDQwNTYzOCA3LjI1MzI5NDkzLDEuNSAxMi41LDEuNSBDMTcuNzQ2NzA1MSwxLjUgMjEuOTk5OTk5OSw1LjYwNDA1NjM4IDIyLDEwLjY2NjY2NjUgQzIyLDEzLjc1NzMwNDEgMjAuMjg3NzE4NSwxNi43ODYzNDAxIDE3LjQ2NDY1NSwxOS42NjE2ODI1IFogTTEzLjI0NDE1NzEsMjAuOTA2NjA3NyBDMTQuMjEzNDQwOSwyMC4xNjE4NTI1IDE1LjE4MzAzNTUsMTkuMzE5ODM2MiAxNi4wODUzNDUsMTguNDAwODE3MyBDMTguNjA2MDMxNSwxNS44MzM0NTE0IDIwLjEsMTMuMTkwNjEyMyAyMC4xLDEwLjY2NjY2NjUgQzIwLjA5OTk5OTksNi42MTY1Nzg0MyAxNi42OTczNjQxLDMuMzMzMzMzMzMgMTIuNSwzLjMzMzMzMzMzIEM4LjMwMjYzNTk1LDMuMzMzMzMzMzMgNC45MDAwMDAwNiw2LjYxNjU3ODQzIDQuOSwxMC42NjY2NjY1IEM0LjksMTMuMTkwNjEyMyA2LjM5Mzk2ODUxLDE1LjgzMzQ1MTQgOC45MTQ2NTUwNSwxOC40MDA4MTczIEM5LjgxNjk2NDQ5LDE5LjMxOTgzNjIgMTAuNzg2NTU5MSwyMC4xNjE4NTI1IDExLjc1NTg0MjksMjAuOTA2NjA3NyBDMTIuMDIwNDEyNSwyMS4xMDk4OTEzIDEyLjI2OTgwNCwyMS4yOTQxNDI2IDEyLjUsMjEuNDU4MjMxOSBDMTIuNzMwMTk2LDIxLjI5NDE0MjYgMTIuOTc5NTg3NSwyMS4xMDk4OTEzIDEzLjI0NDE1NzEsMjAuOTA2NjA3NyBaIi8+CiAgICA8cGF0aCBkPSJNMTIuNSwxNC41IEMxMS4zNDIxOTA3LDE0LjUgMTAuMjYyMTYzOCwxNC4wMDQwMTkyIDkuNTA4NDY1MzYsMTMuMTU1MzY4NiBDOC44NjMyOTc5OSwxMi40Mjg5MjIxIDguNSwxMS40OTEzNjUgOC41LDEwLjUgQzguNSw4LjI5MDg2MSAxMC4yOTA4NjEsNi41IDEyLjUsNi41IEMxNC43MDkxMzksNi41IDE2LjUsOC4yOTA4NjEgMTYuNSwxMC41IEMxNi41LDEyLjcwOTEzOSAxNC43MDkxMzksMTQuNSAxMi41LDE0LjUgWiBNMTIuNSwxMi41IEMxMy42MDQ1Njk1LDEyLjUgMTQuNSwxMS42MDQ1Njk1IDE0LjUsMTAuNSBDMTQuNSw5LjM5NTQzMDUgMTMuNjA0NTY5NSw4LjUgMTIuNSw4LjUgQzExLjM5NTQzMDUsOC41IDEwLjUsOS4zOTU0MzA1IDEwLjUsMTAuNSBDMTAuNSwxMC45OTcwNzY2IDEwLjY4MDcwNzUsMTEuNDYzNDI1NSAxMS4wMDM4NTkyLDExLjgyNzI4ODQgQzExLjM4MTkwMTIsMTIuMjUyOTU2NiAxMS45MTk4NTI0LDEyLjUgMTIuNSwxMi41IFoiLz4KICA8L2c+Cjwvc3ZnPgo=">
+                              <label class="text-14 color-grey-5 mb-0">지역</label>
+                           </div>
+                           <div class="index-search-selected-box index-search-selected-box-location text-20 font-weight-bold clickable" 
+                              id="modal_opne_btn" onClick="newPop()">
+                              
+                                 <input class="custom-select border-radius-none" type="text" id="ctxt" readonly="readonly" value="인수 장소를 정해주세요!" name="location"/>
+                              
+                           </div>
+                           <div class="color-grey-5 line-height-1">
+                              <span class="stay_date"></span>
+                              <input type="hidden" id="days" name="days">
+                           </div>
+                        </div>
+                     </div>
+                     
+                     
+                     <div class="col-lg-6">
+                        <div class="form-group mb-0">
+                           <div class="dc-flex align-items-center justify-content-start mb-2">
+                              <img class="icon mr-2" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgdmlld0JveD0iMCAwIDI2IDI2Ij4KICA8cGF0aCBmaWxsPSIjRDRENEQ0IiBkPSJNMTMuNSwyNCBDNy43MDEwMTAxMywyNCAzLDE5LjI5ODk4OTkgMywxMy41IEMzLDcuNzAxMDEwMTMgNy43MDEwMTAxMywzIDEzLjUsMyBDMTkuMjk4OTg5OSwzIDI0LDcuNzAxMDEwMTMgMjQsMTMuNSBDMjQsMTkuMjk4OTg5OSAxOS4yOTg5ODk5LDI0IDEzLjUsMjQgWiBNMTMuNSwyMiBDMTguMTk0NDIwNCwyMiAyMiwxOC4xOTQ0MjA0IDIyLDEzLjUgQzIyLDguODA1NTc5NjMgMTguMTk0NDIwNCw1IDEzLjUsNSBDOC44MDU1Nzk2Myw1IDUsOC44MDU1Nzk2MyA1LDEzLjUgQzUsMTguMTk0NDIwNCA4LjgwNTU3OTYzLDIyIDEzLjUsMjIgWiBNMTcuOTAzODk0NiwxMi44ODc2NTI1IEMxOC40NTYxNzk0LDEyLjg4NzY1MjUgMTguOTAzODk0NiwxMy4zMzUzNjc3IDE4LjkwMzg5NDYsMTMuODg3NjUyNSBDMTguOTAzODk0NiwxNC40Mzk5MzcyIDE4LjQ1NjE3OTQsMTQuODg3NjUyNSAxNy45MDM4OTQ2LDE0Ljg4NzY1MjUgTDEzLjUsMTQuODg3NjUyNSBDMTIuOTQ3NzE1MywxNC44ODc2NTI1IDEyLjUsMTQuNDM5OTM3MiAxMi41LDEzLjg4NzY1MjUgTDEyLjUsNy44MzMyMjQ5NyBDMTIuNSw3LjI4MDk0MDIyIDEyLjk0NzcxNTMsNi44MzMyMjQ5NyAxMy41LDYuODMzMjI0OTcgQzE0LjA1MjI4NDcsNi44MzMyMjQ5NyAxNC41LDcuMjgwOTQwMjIgMTQuNSw3LjgzMzIyNDk3IEwxNC41LDEyLjg4NzY1MjUgTDE3LjkwMzg5NDYsMTIuODg3NjUyNSBaIi8+Cjwvc3ZnPgo=">
+                              <label class="text-14 color-grey-5 mb-0">날짜 및 시간</label>
+                           </div>
+                           <input class="custom-select border-radius-none" type="text" name="checkin" id="checkin_date" readonly="readonly">
+                           <div class="align-self-center text-center">
+                              <img class="icon-25" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHZpZXdCb3g9IjAgMCAyNiAyNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNy44MzEgNy4yNTY3MUMxOC4yNDE1IDYuODg3MjUgMTguODczOCA2LjkyMDUzIDE5LjI0MzMgNy4zMzEwNEwyMy43NDMzIDEyLjMzMUMyNC4wODU2IDEyLjcxMTMgMjQuMDg1NiAxMy4yODg3IDIzLjc0MzMgMTMuNjY5TDE5LjI0MzMgMTguNjY5QzE4Ljg3MzggMTkuMDc5NSAxOC4yNDE1IDE5LjExMjggMTcuODMxIDE4Ljc0MzNDMTcuNDIwNSAxOC4zNzM4IDE3LjM4NzIgMTcuNzQxNSAxNy43NTY3IDE3LjMzMUwyMC43NTQ2IDE0SDNDMi40NDc3MiAxNCAyIDEzLjU1MjMgMiAxM0MyIDEyLjQ0NzcgMi40NDc3MiAxMiAzIDEySDIwLjc1NDZMMTcuNzU2NyA4LjY2ODk3QzE3LjM4NzIgOC4yNTg0NiAxNy40MjA1IDcuNjI2MTcgMTcuODMxIDcuMjU2NzFaIiBmaWxsPSIjRDRENEQ0Ii8+Cjwvc3ZnPgo=">
+                           </div>
+                           <input class="custom-select border-radius-none" type="text" name="checkout" id="checkout_date" readonly="readonly">
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               <a class="js-index-btn-search ml-2 dc-lg-block dc-none text-decoration-none clickable" onclick="document.getElementById('searchcargogo').submit();">
+                  <div class="index-btn-search dc-flex flex-column justify-content-center align-items-center">
+                     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDQwIDQwIj4KICAgIDxwYXRoIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNDE1IiBkPSJNMjUuNjYzIDI1LjI4NmwxMi4wMiAxMS4yMTkiLz4KICAgIDxwYXRoIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjQxNSIgZD0iTTE2LjczNCAyOC4wNTNjNy4wNzEgMCAxMi44MDQtNS4zODUgMTIuODA0LTEyLjAyN0MyOS41MzggOS4zODQgMjMuODA1IDQgMTYuNzM0IDQgOS42NjIgNCAzLjkyOSA5LjM4NCAzLjkyOSAxNi4wMjZjMCA2LjY0MiA1LjczMyAxMi4wMjcgMTIuODA1IDEyLjAyN3oiLz4KPC9zdmc+Cg==">
+                        <div class="text-16 font-weight-bold mt-2" >
+                           차량 검색</div>
+                  </div>
+               </a>
+            </div>
+            
+         </form>
+      </section>
+      
+      
+      <!-- 모달 시작이다!!!!!!!!!!!!!!!!!!!!! -->
+      <div class = "contents-modal" id="modal">
+         <div class="modal fade pr-0 show" id="modal_select_area" style="padding-right: 17px; display: none; animation-duration: 0.33s; !important">
+            <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable stretched-modal">
+               <div class="modal-content">
+                  <div class="modal-header">
+                     <button class="btn btn-xs btn-icon btn-soft-secondary right-auto" type="button" data-dismiss="modal" aria-label="Close">
+                        <svg aria-hidden="true"  id = "modal_close_btn" width="16" height="16" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                     <path fill="currentColor" d="M11.5,9.5l5-5c0.2-0.2,0.2-0.6-0.1-0.9l-1-1c-0.3-0.3-0.7-0.3-0.9-0.1l-5,5l-5-5C4.3,2.3,3.9,2.4,3.6,2.6l-1,1 C2.4,3.9,2.3,4.3,2.5,4.5l5,5l-5,5c-0.2,0.2-0.2,0.6,0.1,0.9l1,1c0.3,0.3,0.7,0.3,0.9,0.1l5-5l5,5c0.2,0.2,0.6,0.2,0.9-0.1l1-1 c0.3-0.3,0.3-0.7,0.1-0.9L11.5,9.5z"></path></svg></button>
+                  </div>         
+                  <div class="modal-body">
+                     
+                  </div>
+               </div>               
+            </div>
+         </div>
+      </div>
+      <!-- 모달 지우면 애러 나서 안지웠어요-->
+      
+      <!-- 토르카 추천 여행지  -->
+      <section class="index-container-search opacity-0 animated-fadein" id="sectoin_main_recommend_location_pc" style="display: block; top: 800px; !important">
+         <div class="container">
+            <div class="mb-2 js-main-search-history clickable" style="width:30%; margin-left: auto; margin-right: auto;">
+               <div class="index-box-search-history p-3 card-shadow" >
+                  <div class="d-flex justify-content-between" >
+                        <div class="ml-2" onclick="location.href='/travel.action'">
+                           <div class="js-index-txt-rent-history-area text-32 font-weight-bold color-grey-4" >&nbsp;&nbsp;&nbsp;토르카 추천 여행지</div>
+                           <div class="d-flex text-12 color-grey-5">
+                              <div class="js-index-txt-rent-history-period ml-1 font-weight-bold" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                              이번엔 여기로 떠나볼까요?</div>
+                           </div>
+                        </div>
+                  </div>
+               </div>
+            </div>
+               <div class="mt-5">
+                  <div class="js-index-loading-recommend-location container-loading-dot" style="display: none;">
+                     <div></div>
+                     <div></div>
+                     <div></div>
+                  </div>
+               </div>
+                  
+
+				<div id="js_index_pc_flicking_recommend_location" style="position: absolute; margin: auto;">
+					<table>
+						<tr>
+							<td>
+								<div class="ui card" style="position: absolute; left:-100px;" onclick="seoul()">
+									<a class="image">
+									    	<img style="width: 200px; height:250px;" src="https://s3.ap-northeast-2.amazonaws.com/carmoreweb/index/rloc/rloc_8_1581563079560_507.jpg">
+									  	</a>
+									  	<div class="content">
+									    	<a class="header" style="text-align: center;"><h3>&nbsp;서울</h3></a>
+									    		<div class="meta" style="text-align: center;">
+									      			<a >유니크한 매력의 도시 여행</a>
+									    		</div>
+									  	</div>
+									</div>
+		                        </td>
+		                        <td>
+			                        <div class="ui card" style="position: absolute; left:100px;" onclick="incheon()">
+										<a class="image">
+									    	<img style="width: 200px; height:250px;" src="https://i.ibb.co/MG2kCw5/incheon.jpg">
+									  	</a>
+									  	<div class="content">
+									    	<a class="header" style="text-align: center;"><h3>인천</h3></a>
+									    		<div class="meta" style="text-align: center;">
+									      			<a>감성 충전 밤바다</a>
+									    		</div>
+									  	</div>
+									</div>
+		                        </td>
+		                        <td>
+			                        <div class="ui card" style="position: absolute; left:300px;" onclick="jeju()">
+										<a class="image">
+									    	<img style="width: 200px; height:250px;" src="https://s3.ap-northeast-2.amazonaws.com/carmoreweb/index/rloc/rloc_6_1581563026894_602.jpg">
+									  	</a>
+									  	<div class="content">
+									    	<a class="header" style="text-align: center;"><h3>제주</h3></a>
+									    		<div class="meta" style="text-align: center;">
+									      			<a>보랏빛이 유혹한 석양 명소</a>
+									    		</div>
+									  	</div>
+									</div>
+		                        </td>
+		                        <td>
+			                        <div class="ui card" style="position: absolute; left:500px;" onclick="busan()">
+										<a class="image">
+									    	<img style="width: 200px; height:250px;" src="https://s3.ap-northeast-2.amazonaws.com/carmoreweb/index/rloc/rloc_2_1581563104989_615.jpg">
+									  	</a>
+									  	<div class="content">
+									    	<a class="header" style="text-align: center;"><h3>부산</h3></a>
+									    		<div class="meta" style="text-align: center;">
+									      			<a>살아있는 제 2의 수도</a>
+									    		</div>
+									  	</div>
+									</div>
+		                        </td>
+		                        <td>
+			                        <div class="ui card" style="position: absolute; left:700px;" onclick="kangwon()">
+										<a class="image">
+									    	<img style="width: 200px; height:250px;" src="https://s3.ap-northeast-2.amazonaws.com/carmoreweb/index/rloc/rloc_10_1581568823489_213.jpg">
+									  	</a>
+									  	<div class="content">
+									    	<a class="header" style="text-align: center;"><h3>강원</h3></a>
+									    		<div class="meta" style="text-align: center;">
+									      			<a>문득문득 그리운 자연</a>
+									    		</div>
+									  	</div>
+									</div>
+		                        </td>
+		                        <td>
+			                        <div class="ui card" style="position: absolute; left:900px;" onclick="daegu()">
+										<a class="image">
+									    	<img style="width: 200px; height:250px;" src="https://i.ibb.co/b3DWRPg/image.jpg">
+									  	</a>
+									  	<div class="content">
+									    	<a class="header" style="text-align: center;"><h3>대구</h3></a>
+									    		<div class="meta" style="text-align: center;">
+									      			<a>관광과 공연,예술의 성지</a>
+									    		</div>
+									  	</div>
+									</div>
+		                        </td>
+		                        <td>
+			                        <div class="ui card" style="position: absolute; left:1100px;" onclick="gwangju()">
+										<a class="image">
+									    	<img style="width: 200px; height:250px;" src="https://i.ibb.co/3B9n4qD/image.jpg">
+									  	</a>
+									  	<div class="content">
+									    	<a class="header" style="text-align: center;"><h3>광주</h3></a>
+									    		<div class="meta" style="text-align: center;">
+									      			<a>문화예술의 중심지</a>
+									    		</div>
+									  	</div>
+									</div>
+		                        </td>
+	                        </tr>
+                        </table>
+                        
+                        
+                        
+                        
+                     
+                 
+               </div>
+            </div>
+      </section>
+      <br/><br/><br/><br/><br/><br/><br/><br/>
+      <!-- 토르카 고객리뷰  -->
+      <div class="is-only-none-member">
+         <section class="bg-color-very-very-light-blue index-section-padding is-only-none-member opacity-0 animated-fadein" id="js_section_main_reviews">
+            <div class="container">
+               <div class="text-center">
+                  <div class="text-32 font-weight-bold color-grey-2">토르카 고객 리뷰</div>
+                  <div class="text-16 color-grey-4">토르카는 이미 전국의 고객들로부터 사랑받고 있습니다.</div>
+               </div>
+               <div class="row mt-5">
+                  <div class="col">
+                     <div class="flicking-root" id="js_index_review_flicking_root">
+                        <div id="js_index_review_flicking">
+                           <div class="eg-flick-viewport" style="position: relative; z-index: 100; overflow: hidden; min-height: 100%; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-drag: none; height: 363px;">
+                              <div class="eg-flick-camera" style="width: 100%; height: 100%; will-change: transform; transform: translate(0px, 0px);">
+                                 
+                                 
+                                 
+	                                 <table>
+		                                 <tr>
+			                                 <td th:if="${#lists.size(lists)}>0" th:each="dto:${lists}">
+			                                 	<div class="index-box-review eg-flick-panel" >
+				                                       <div class="mt-3">
+				                                          <div class="text-16 text-left">
+				                                             <p th:text="${dto.content}"></p>
+				                                          </div>
+				                                       </div>
+				                                       <div class="index-box-review-bottom-box text-left" style="width:300px;">
+				                                          <div class="index-txt-review-bottom-box-top text-14" th:text="${dto.name}"></div>
+				                                          <div class="text-16-b text-white" th:text="${dto.created}"></div>
+				                                       </div>
+				                                    
+				                                 </div>
+			                                 </td>
+			                                 
+		                                 </tr>                                 
+	                                 </table>
+                                
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+      </div>
+
+      <footer class="dc-none dc-lg-block mt-auto" id="global_footer"><!-- Copyright-->
+		<div class="bg-white">
+			<div class="container space-2">
+				<div class="global-footer-section-web-only row">
+					<div class="col-sm-8">
+						<ul class="nav mx-n15px">
+							<li class="nav-item">
+								<a class="nav-link text-secondary text-12" href="http://teamo2.kr/" target="_blank">토르카 회사소개</a>
+							</li>
+							<li class="nav-item">
+								<a class="pc-footer-btn-privacy-policy nav-link text-secondary text-12 clickable">개인정보처리방침</a>
+							</li>
+							<li class="nav-item">
+								<a class="pc-footer-btn-use-policy nav-link text-secondary text-12 clickable">이용약관</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link text-secondary text-12 clickable js-btn-go-help" href="javascript:void(0)">자주묻는질문</a>
+							</li>
+						</ul>
+					</div>
+					<div class="col-sm-4">
+						<ul class="nav justify-content-end">
+							<li class="nav-item">
+								<a class="nav-link px-1" href="https://www.instagram.com" target="_blank">
+								<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgdmlld0JveD0iMCAwIDI2IDI2Ij4KICA8cGF0aCBmaWxsPSIjRDRENEQ0IiBkPSJNNCwxMiBMNCwyMiBMMjIsMjIgTDIyLDEyIEwxOC45MTcwNDE2LDEyIEMxOC45NzE2MDEyLDEyLjMyNTIwODUgMTksMTIuNjU5Mjg3OCAxOSwxMyBDMTksMTYuMzEzNzA4NSAxNi4zMTM3MDg1LDE5IDEzLDE5IEM5LjY4NjI5MTUsMTkgNywxNi4zMTM3MDg1IDcsMTMgQzcsMTIuNjU5Mjg3OCA3LjAyODM5ODgsMTIuMzI1MjA4NSA3LjA4Mjk1ODQ0LDEyIEw0LDEyIFogTTMsMiBMMjMsMiBDMjMuNTUyMjg0NywyIDI0LDIuNDQ3NzE1MjUgMjQsMyBMMjQsMjMgQzI0LDIzLjU1MjI4NDcgMjMuNTUyMjg0NywyNCAyMywyNCBMMywyNCBDMi40NDc3MTUyNSwyNCAyLDIzLjU1MjI4NDcgMiwyMyBMMiwzIEMyLDIuNDQ3NzE1MjUgMi40NDc3MTUyNSwyIDMsMiBaIE0xOCw1IEMxNy40NDc3MTUzLDUgMTcsNS40NDc3MTUyNSAxNyw2IEwxNyw4IEMxNyw4LjU1MjI4NDc1IDE3LjQ0NzcxNTMsOSAxOCw5IEwyMCw5IEMyMC41NTIyODQ3LDkgMjEsOC41NTIyODQ3NSAyMSw4IEwyMSw2IEMyMSw1LjQ0NzcxNTI1IDIwLjU1MjI4NDcsNSAyMCw1IEwxOCw1IFogTTEzLDE3IEMxNS4yMDkxMzksMTcgMTcsMTUuMjA5MTM5IDE3LDEzIEMxNywxMC43OTA4NjEgMTUuMjA5MTM5LDkgMTMsOSBDMTAuNzkwODYxLDkgOSwxMC43OTA4NjEgOSwxMyBDOSwxNS4yMDkxMzkgMTAuNzkwODYxLDE3IDEzLDE3IFoiLz4KPC9zdmc+Cg==">
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link px-1" href="https://www.facebook.com" target="_blank">
+								<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgdmlld0JveD0iMCAwIDI2IDI2Ij4KICA8cGF0aCBmaWxsPSIjRDRENEQ0IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC4yNDA1Mjc3LDIgTDUuNzU5NjMzMzQsMiBDMy42ODMwNjQ1MSwyIDIsMy42ODMwNjQ1MSAyLDUuNzU5NjMzMzQgTDIsMjAuMjQwMzY2NyBDMiwyMi4zMTY3NzQ0IDMuNjgzMDY0NTEsMjQgNS43NTk2MzMzNCwyNCBMMTMuNjk1NTk5LDI0IEwxMy42OTU1OTksMTUuNTUzNTkwMSBMMTAuODUzNjA1NSwxNS41NTM1OTAxIEwxMC44NTM2MDU1LDEyLjI2MTcxNjMgTDEzLjY5NTU5OSwxMi4yNjE3MTYzIEwxMy42OTU1OTksOS44MzQxNjY3NyBDMTMuNjk1NTk5LDcuMDE2OTc4NjkgMTUuNDE2NTE2LDUuNDgyOTA3ODMgMTcuOTI5MTEyNyw1LjQ4MjkwNzgzIEMxOS4xMzM0NjQ2LDUuNDgyOTA3ODMgMjAuMTY3ODgzMyw1LjU3MjQ2NTA5IDIwLjQ2OTU3NTMsNS42MTI1NzI1NyBMMjAuNDY5NTc1Myw4LjU1NjY4NzE0IEwxOC43MjY0MzAxLDguNTU3NDkyNTEgQzE3LjM1OTU1NDMsOC41NTc0OTI1MSAxNy4wOTUyMzE1LDkuMjA2OTQzNzYgMTcuMDk1MjMxNSwxMC4xNTk2OTc4IEwxNy4wOTUyMzE1LDEyLjI2MTcxNjMgTDIwLjM1NDg5MDQsMTIuMjYxNzE2MyBMMTkuOTMwMjk4OCwxNS41NTM1OTAxIEwxNy4wOTUyMzE1LDE1LjU1MzU5MDEgTDE3LjA5NTIzMTUsMjQgTDIwLjI0MDUyNzcsMjQgQzIyLjMxNjkzNTUsMjQgMjQsMjIuMzE2Nzc0NCAyNCwyMC4yNDAzNjY3IEwyNCw1Ljc1OTYzMzM0IEMyNCwzLjY4MzA2NDUxIDIyLjMxNjkzNTUsMiAyMC4yNDA1Mjc3LDIiLz4KPC9zdmc+Cg==">
+								</a>
+							</li>
+							<li class="nav-item"><a class="nav-link px-1" href="https://blog.naver.com" target="_blank">
+								<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgdmlld0JveD0iMCAwIDI2IDI2Ij4KICA8cGF0aCBmaWxsPSIjRDRENEQ0IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMy4zNDc1MjMyLDE0LjI4NTYyMjkgTDIzLjM0NzUyMzIsNi44ODAyMTQ4MSBDMjMuMzQ3NTIzMiw1LjE1NjE4Mzc2IDIxLjk1NDQ3MjksMy43NTg1ODcwMiAyMC4yMzY4Njc3LDMuNzU4NTg3MDIgTDYuNzYyOTg3MzksMy43NTg1ODcwMiBDNS4wNDQ4MDI2OCwzLjc1ODU4NzAyIDMuNjUyNDA0NCw1LjE1NjE4Mzc2IDMuNjUyNDA0NCw2Ljg4MDIxNDgxIEwzLjY1MjQwNDQsMTQuMjg1NjIyOSBDMy42NTI0MDQ0LDE2LjAwOTcyNjQgNS4wNDQ4MDI2OCwxNy40MDczMjMyIDYuNzYyOTg3MzksMTcuNDA3MzIzMiBMMTEuNDA0MDQ5NCwxNy40MDczMjMyIEwxMi45ODgxMzc5LDE5Ljk4NjE5NzggQzEyLjk4ODEzNzksMTkuOTg2MTk3OCAxMy4wMDUwOTAxLDIwLjAxNjc2OTMgMTMuMDM5NjQ2NSwyMC4wNTk1MTE1IEMxMy4xMzIxNTkxLDIwLjIxODE2NDYgMTMuMzAyOTEyNiwyMC4zMjYzMjQxIDEzLjQ5OTYwMTYsMjAuMzI2MzI0MSBDMTMuNjk1NzEwOSwyMC4zMjYzMjQxIDEzLjg2NTE2MDQsMjAuMjE5NzU4NCAxMy45NTgzMjUxLDIwLjA2Mjc3MTUgQzEzLjk5ODA5NzUsMjAuMDE2MTg5NyAxNC4wMTE3ODk3LDE5Ljk4NTkwOCAxNC4wMTE3ODk3LDE5Ljk4NTkwOCBMMTUuNTk1NzMzMywxNy40MDczMjMyIEwyMC4yMzY4Njc3LDE3LjQwNzMyMzIgQzIxLjk1NDQ3MjksMTcuNDA3MzIzMiAyMy4zNDc1MjMyLDE2LjAwOTcyNjQgMjMuMzQ3NTIzMiwxNC4yODU2MjI5IFogTTIwLjM5OTIxNzYsMiBDMjIuOTQxMDMyNywyIDI1LDQuMDU5NjY1ODEgMjUsNi42MDA0MzQ2NyBMMjUsMjAuNDAwNTc5NiBDMjUsMjIuOTQwNDA2NiAyMi45NDEwMzI3LDI1IDIwLjM5OTIxNzYsMjUgTDYuNTk5NDc4MzksMjUgQzQuMDU5NjE5MzIsMjUgMiwyMi45NDA0MDY2IDIsMjAuNDAwNTc5NiBMMiw2LjYwMDQzNDY3IEMyLDQuMDU5NjY1ODEgNC4wNTk2MTkzMiwyIDYuNTk5NDc4MzksMiBMMjAuMzk5MjE3NiwyIFogTTguMDAwMjk0OTIsMTEuOTcwMjU3MiBDOC40MzU2NzA1NywxMS45NzAyNTcyIDguNzg4NzYzNTUsMTEuNjMzMjkzOSA4Ljc4ODc2MzU1LDExLjIxNzY4MjUgQzguNzg4NzYzNTUsMTAuODAyMjExNyA4LjQzNTY3MDU3LDEwLjQ2NTMxODggOC4wMDAyOTQ5MiwxMC40NjUzMTg4IEM3LjU2NDk5MywxMC40NjUzMTg4IDcuMjExNTMxMzcsMTAuODAyMjExNyA3LjIxMTUzMTM3LDExLjIxNzY4MjUgQzcuMjExNTMxMzcsMTEuNjMzMjkzOSA3LjU2NDk5MywxMS45NzAyNTcyIDguMDAwMjk0OTIsMTEuOTcwMjU3MiBaIE04LjI3MDUxNTM3LDkuMzk1NzU5NDcgQzkuOTM2Mjk3MjgsOS4zOTU3NTk0NyAxMCwxMS4xNzk2OTUgMTAsMTEuMTc5Njk1IEMxMCwxMi45MzkyMiA4LjI3MDUxNTM3LDEzIDguMjcwNTE1MzcsMTMgQzcuNTMyNDc4MDcsMTMgNy4yMzk5OTExNSwxMi40OTYwMzI0IDcuMjM5OTkxMTUsMTIuNDk2MDMyNCBMNy4yMzk5OTExNSwxMi44NzgxNTg2IEw2LDEyLjg3ODE1ODYgTDYsOCBMNy4yMjc0NTcwNSw4IEw3LjIyNzQ1NzA1LDkuODU2Njc0NTUgQzcuNzIzNDM4NzcsOS4zOTU3NTk0NyA4LjI3MDUxNTM3LDkuMzk1NzU5NDcgOC4yNzA1MTUzNyw5LjM5NTc1OTQ3IFogTTEwLDggQzEyLjA1Nzk1ODIsOCAxMS45OTk4MzM4LDkuODM3MjY4NjggMTEuOTk5ODMzOCw5LjgzNzI2ODY4IEwxMS45OTk4MzM4LDEzIEwxMC42NDI1ODMyLDEzIEwxMC42NDI1ODMyLDEwLjEwNDk4NDggQzEwLjY0MjU4MzIsOS4xMDcxODUxNyAxMCw5LjEzMTU4NzExIDEwLDkuMTMxNTg3MTEgTDEwLDggWiBNMTQuOTc3NTI5LDExLjg1MjM0OTEgQzE1LjQwMTk3NywxMS44NTIzNDkxIDE1Ljc0NjMzNzcsMTEuNDc2ODAyOCAxNS43NDYzMzc3LDExLjAxMzYwMjggQzE1Ljc0NjMzNzcsMTAuNTUwNTU5NiAxNS40MDE5NzcsMTAuMTc1MDkxNiAxNC45Nzc1MjksMTAuMTc1MDkxNiBDMTQuNTUzMDA5MiwxMC4xNzUwOTE2IDE0LjIwODQzMjgsMTAuNTUwNTU5NiAxNC4yMDg0MzI4LDExLjAxMzYwMjggQzE0LjIwODQzMjgsMTEuNDc2ODAyOCAxNC41NTMwMDkyLDExLjg1MjM0OTEgMTQuOTc3NTI5LDExLjg1MjM0OTEgWiBNMTQuOTc3MTY5Niw5IEMxNy4wNjU2OTIxLDkgMTYuOTk5NzY3NSwxMS4wMTM2MDI4IDE2Ljk5OTc2NzUsMTEuMDEzNjAyOCBDMTYuOTk5NzY3NSwxMi45OTY3ODU1IDE0Ljk3NzE2OTYsMTMgMTQuOTc3MTY5NiwxMyBDMTIuOTM2MjM5MiwxMyAxMy4wMDAyMjI3LDExLjAxMzYwMjggMTMuMDAwMjIyNywxMS4wMTM2MDI4IEMxMy4wMDAyMjI3LDkuMDAwMzEzNjEgMTQuOTc3MTY5Niw5IDE0Ljk3NzE2OTYsOSBaIE0xOS4wNTM5MTE2LDExLjQzNzA2NTIgQzE5LjQ5MzgxLDExLjQzNzA2NTIgMTkuODUwNzA1OSwxMS4xMTYyMzg3IDE5Ljg1MDcwNTksMTAuNzIwNTMwMyBDMTkuODUwNzA1OSwxMC4zMjQ5NTU5IDE5LjQ5MzgxLDEwLjAwNDE5NjQgMTkuMDUzOTExNiwxMC4wMDQxOTY0IEMxOC42MTM3MTUyLDEwLjAwNDE5NjQgMTguMjU3MTkxOSwxMC4zMjQ5NTU5IDE4LjI1NzE5MTksMTAuNzIwNTMwMyBDMTguMjU3MTkxOSwxMS4xMTYyMzg3IDE4LjYxMzcxNTIsMTEuNDM3MDY1MiAxOS4wNTM5MTE2LDExLjQzNzA2NTIgWiBNMTkuNzk1MDQ4LDkuMTEyOTgxODUgTDIxLDkuMTEyOTgxODUgTDIxLDEyLjI1ODQyMTIgQzIxLDE0LjAxNzQwNzggMTkuMTg3OTUyNSwxMy45OTk5OTM0IDE5LjE4Nzk1MjUsMTMuOTk5OTkzNCBMMTguNzA2MTA1OCwxMy45OTk5OTM0IEwxOC43MDYxMDU4LDEzLjAxMjM5NyBMMTkuMDA0NzM2LDEzLjAxMjM5NyBDMTkuODgyMjIzLDEzLjAxMjM5NyAxOS43OTUwNDgsMTIuMTk3ODcyNyAxOS43OTUwNDgsMTIuMTk3ODcyNyBMMTkuNzk1MDQ4LDExLjkzNzY2MTcgQzE5LjQwOTc2NDQsMTIuMzg4MjI1MyAxOC43MDYxMDU4LDEyLjM2MjMwNDcgMTguNzA2MTA1OCwxMi4zNjIzMDQ3IEMxNi45ODA1NjI3LDEyLjM2MjMwNDcgMTcuMDAwMDA5NCwxMC43MDg3NDIxIDE3LjAwMDAwOTQsMTAuNzA4NzQyMSBDMTcuMDAwMDA5NCw4LjkzMzc0NzY3IDE4Ljc1NDM4NzMsOS4wMDAzMjQxOSAxOC43NTQzODczLDkuMDAwMzI0MTkgQzE5LjQzODU5OTIsOS4wMDAzMjQxOSAxOS43OTUwNDgsOS40MjQ2OTkzIDE5Ljc5NTA0OCw5LjQyNDY5OTMgTDE5Ljc5NTA0OCw5LjExMjk4MTg1IFoiLz4KPC9zdmc+Cg=="></a></li><li class="nav-item">
+								<a class="nav-link px-1" href="https://post.naver.com/my.nhn?memberNo=31892661" target="_blank">
+								<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHZpZXdCb3g9IjAgMCAyNiAyNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTYgMlYxNS42Mjk4SDE5LjYyOThWMkg2Wk0xNS43Mjk4IDExLjM5NDhIMTMuNzg2NUwxMS44Mjk5IDkuMTI5ODVWMTEuMzk0OEg5Ljg4NjU3VjYuMjIxNjJIMTIuMDQ0M0wxMy43NzMxIDguNDk5OTZWNi4yMjE2MkgxNS43Mjk4VjExLjM5NDhaIiBmaWxsPSIjRDRENEQ0Ii8+CjxwYXRoIGQ9Ik02IDE2LjgwOTFIMTkuNjI5OEwxNi4zODY1IDIwLjQ2NzlIOS4xODk2N0w2IDE2LjgwOTFaIiBmaWxsPSIjRDRENEQ0Ii8+CjxwYXRoIGQ9Ik0xMi42NjA4IDI0LjY2MjdMOS45NDAxOSAyMS43Njc5SDE1LjY3NjJMMTIuODA4MiAyNC42NjI3SDEyLjY2MDhaIiBmaWxsPSIjRDRENEQ0Ii8+Cjwvc3ZnPgo=">
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link px-1" href="https://www.youtube.com" target="_blank">
+								<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHZpZXdCb3g9IjAgMCAyNiAyNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMi4zNzY0IDUuNTA0NTVDMjMuNDA4NiA1Ljc4MjczIDI0LjIyMjcgNi42MDA5MSAyNC40OTgyIDcuNjRDMjUgOS41MjQ1NSAyNSAxMy40NTQ1IDI1IDEzLjQ1NDVDMjUgMTMuNDU0NSAyNSAxNy4zODQ1IDI0LjQ5ODIgMTkuMjY5MUMyNC4yMjI3IDIwLjMwODIgMjMuNDA4NiAyMS4xMjY0IDIyLjM3NjQgMjEuNDA0NUMyMC41MDU1IDIxLjkwOTEgMTMgMjEuOTA5MSAxMyAyMS45MDkxQzEzIDIxLjkwOTEgNS40OTQ1NSAyMS45MDkxIDMuNjIzNjQgMjEuNDA0NUMyLjU5MTM2IDIxLjEyNjQgMS43NzcyNyAyMC4zMDgyIDEuNTAxODIgMTkuMjY5MUMxIDE3LjM4NDUgMSAxMy40NTQ1IDEgMTMuNDU0NUMxIDEzLjQ1NDUgMSA5LjUyNDU1IDEuNTAxODIgNy42NEMxLjc3NzI3IDYuNjAwOTEgMi41OTEzNiA1Ljc4MjczIDMuNjIzNjQgNS41MDQ1NUM1LjQ5NDU1IDUgMTMgNSAxMyA1QzEzIDUgMjAuNTA1NSA1IDIyLjM3NjQgNS41MDQ1NVpNMTYuODE4MSAxMy40NTQ1TDEwLjU0NTQgMTcuMDIzMlY5Ljg4NTkxTDE2LjgxODEgMTMuNDU0NVoiIGZpbGw9IiNENEQ0RDQiLz4KPC9zdmc+Cg==">
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<hr class="mt-1 mb-5">
+				<div class="row">
+					<div class="col-lg-8">
+						<a class="d-inline-flex align-items-center mb-3 js-btn-navbar-brand">
+						<img class="js-svg-injector fill-primary" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTUiIGhlaWdodD0iMTkiIHZpZXdCb3g9IjAgMCA5NSAxOSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNC42MTQ1IDMuMDMwNTVDMTQuODcwNSAyLjc4MDcyIDE1IDIuNDYwNjIgMTUgMi4wNzg1OUMxNSAxLjY5NjE0IDE0Ljg3MDUgMS4zNzYwNSAxNC42MTUgMS4xMjY2M0MxNC4zNTg2IDAuODc2NzkgMTQuMDMwNiAwLjc1IDEzLjYzOTIgMC43NUgxLjM2MTI0QzAuOTcwMjQzIDAuNzUgMC42NDE4NTkgMC44NzY3OSAwLjM4NjMwOCAxLjEyNjYzQzAuMTI5OTA1IDEuMzc2NDcgMCAxLjY5Njk3IDAgMi4wNzg1OUMwIDIuNDU5NzkgMC4xMjk5MDUgMi43ODAzIDAuMzg2MzA4IDMuMDMwNTVDMC42NDE4NTkgMy4yODA4MSAwLjk3MDI0MyAzLjQwNzE4IDEuMzYxMjQgMy40MDcxOEg2LjA1ODI3VjE3LjMzMkM2LjA1ODI3IDE3LjcyODIgNi4yMDAxIDE4LjA2NzggNi40NzkwNyAxOC4zNDA1QzYuNzU4MDUgMTguNjEyNCA3LjEwNTE3IDE4Ljc1IDcuNTExNSAxOC43NUM3LjkxNzgzIDE4Ljc1IDguMjY1OCAxOC42MTI0IDguNTQ0MzUgMTguMzQwNUM4LjgyMjkgMTguMDY4MiA4Ljk2NDMxIDE3LjcyODYgOC45NjQzMSAxNy4zMzJWMy40MDcxOEgxMy42MzkyQzE0LjAzMDYgMy40MDcxOCAxNC4zNTg2IDMuMjgwODEgMTQuNjE0NSAzLjAzMDU1WiIgZmlsbD0iIzk5OTk5OSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIyLjQxNjkgMTAuOTk0MkgxNS42NDI0QzE1LjgzNiAxMC4xODggMTYuMjE1MiA5LjUyODkxIDE2Ljc3MjcgOS4wMzE0M0MxNy4zOTQ1IDguNDc2MzEgMTguMjIyMiA4LjE5NTIgMTkuMjMyNSA4LjE5NTJDMjAuMTQ3OSA4LjE5NTIgMjAuODY2MiA4LjQ2NTQ1IDIxLjQyODMgOS4wMjIyNEMyMS45MzE2IDkuNTIwOTcgMjIuMjYzNSAxMC4xODM0IDIyLjQxNjkgMTAuOTk0MlpNMjIuMzA4NyA2LjU1MjRDMjEuNDQ2IDYuMDE5ODMgMjAuNDEwNiA1Ljc1IDE5LjIzMjUgNS43NUMxOC4wNDEzIDUuNzUgMTYuOTU5OCA2LjAyOTg2IDE2LjAxNyA2LjU4MjQ3QzE1LjA3MiA3LjEzNzE3IDE0LjMyNDEgNy45MjAzNiAxMy43OTQ4IDguOTEwM0MxMy4yNjc3IDkuODk2OSAxMyAxMS4wMjQzIDEzIDEyLjI2MTVDMTMgMTMuNTAxNiAxMy4yODMzIDE0LjYyNzMgMTMuODQyMSAxNS42MDc3QzE0LjQwMjYgMTYuNTg5NyAxNS4xOTE3IDE3LjM2NzQgMTYuMTg4IDE3LjkyQzE3LjE4MDcgMTguNDcxIDE4LjMxNjggMTguNzUgMTkuNTY1MiAxOC43NUMyMC4yNjk2IDE4Ljc1IDIxLjAxNTUgMTguNjE3MiAyMS43ODM2IDE4LjM1NDRDMjIuNTUzNCAxOC4wOTA1IDIzLjIwODQgMTcuNzQyOSAyMy43MjUzIDE3LjMyNjVDMjQuMDIzIDE3LjA5OTcgMjQuMTgwNSAxNi43OTYgMjQuMTgwNSAxNi40NDgxQzI0LjE4MDUgMTYuMDg0MyAyNC4wMTYgMTUuNzYwNSAyMy42OTkgMTUuNDkzMkMyMy40ODkzIDE1LjMwMTEgMjMuMjA5MiAxNS4yMDI5IDIyLjg2NjMgMTUuMjAyOUMyMi41Mjk5IDE1LjIwMjkgMjIuMjMyMiAxNS4zMDQgMjEuOTgyNiAxNS41MDI0QzIxLjY5NiAxNS43MjQ2IDIxLjMyMTQgMTUuOTE1OSAyMC44Njk1IDE2LjA3MTdDMjAuNDE2OCAxNi4yMjcxIDE5Ljk3OCAxNi4zMDYxIDE5LjU2NTIgMTYuMzA2MUMxOC41MDc2IDE2LjMwNjEgMTcuNjAzNCAxNS45OTkgMTYuODc2OCAxNS4zOTU1QzE2LjIxNzYgMTQuODQ3NSAxNS44MDIzIDE0LjE2MDggMTUuNjEzMiAxMy4zMDMySDIzLjczMDZDMjQuMDkxNyAxMy4zMDMyIDI0LjM5NiAxMy4xODQ2IDI0LjYzNTMgMTIuOTUxNUMyNC44NzcxIDEyLjcxNTEgMjUgMTIuNDE0OCAyNSAxMi4wNTg1QzI1IDEwLjg0MDEgMjQuNzY3NyA5Ljc0MjM1IDI0LjMxIDguNzk1NDNDMjMuODQ3OCA3Ljg0MDk5IDIzLjE3NTEgNy4wODY2MyAyMi4zMDg3IDYuNTUyNFoiIGZpbGw9IiM5OTk5OTkiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zNy4yNjY0IDEyLjI2MTVDMzcuMjY2NCAxMy4wMDk2IDM3LjEwMTEgMTMuNjkyMSAzNi43NzYgMTQuMjg5NEMzNi40NTIxIDE0Ljg4MzggMzUuOTk5MSAxNS4zNTg3IDM1LjQyOTYgMTUuNzAwOEMzNC44NjEzIDE2LjA0MjUgMzQuMjE2MSAxNi4yMTU4IDMzLjUxMDcgMTYuMjE1OEMzMi44MDYyIDE2LjIxNTggMzIuMTYxIDE2LjA0MjUgMzEuNTkyNyAxNS43MDA4QzMxLjAyMTkgMTUuMzU3OSAzMC41NjQ3IDE0Ljg4MjEgMzAuMjMzNyAxNC4yODc3QzI5LjkwMTggMTMuNjkxNyAyOS43MzM2IDEzLjAxIDI5LjczMzYgMTIuMjYxNUMyOS43MzM2IDExLjUxMjEgMjkuOTAxOCAxMC44MjU5IDMwLjIzNDUgMTAuMjIyN0MzMC41NjU2IDkuNjIwOCAzMS4wMjI4IDkuMTQxMjkgMzEuNTkyMyA4Ljc5OTE5QzMyLjE2MSA4LjQ1NzkzIDMyLjgwNjYgOC4yODQ1OSAzMy41MTA3IDguMjg0NTlDMzQuMjE1MyA4LjI4NDU5IDM0Ljg2MDkgOC40NTc5MyAzNS40Mjk2IDguNzk4NzdDMzUuOTk4MyA5LjE0MDg3IDM2LjQ1MTcgOS42MTk1NSAzNi43NzU2IDEwLjIyMDZDMzcuMTAwNyAxMC44MjU0IDM3LjI2NjQgMTEuNTEyNiAzNy4yNjY0IDEyLjI2MTVaTTM2LjgwMjEgNi42MDYyOEMzNS44MjEyIDYuMDM4MjEgMzQuNzE0MSA1Ljc1IDMzLjUxMDcgNS43NUMzMi4zMDkgNS43NSAzMS4xOTQ4IDYuMDM3NzkgMzAuMTk5NiA2LjYwNTAzQzI5LjIwNDUgNy4xNzI2OCAyOC40MTM3IDcuOTYyMTMgMjcuODQ5MiA4Ljk1MTIzQzI3LjI4NTYgOS45MzgyNSAyNyAxMS4wNTE4IDI3IDEyLjI2MTVDMjcgMTMuNDY5IDI3LjI2NSAxNC41ODA1IDI3Ljc4ODcgMTUuNTY0NkMyOC4zMTQ0IDE2LjU1MzcgMjkuMDQ3MSAxNy4zNDAzIDI5Ljk2NjYgMTcuOTAxN0MzMC44ODYxIDE4LjQ2NDcgMzEuOTI2MyAxOC43NSAzMy4wNTc3IDE4Ljc1QzMzLjk2ODggMTguNzUgMzQuODI5OCAxOC41NTk5IDM1LjYxNjggMTguMTg1M0MzNi4xOTg1IDE3LjkwNzUgMzYuNzIwNSAxNy41NDQ1IDM3LjE3NTYgMTcuMTAzNFYxNy4yODAxQzM3LjE3NTYgMTcuNjc5NCAzNy4zMTE0IDE4LjAxNjEgMzcuNTc4OSAxOC4yODA5QzM3Ljg0NiAxOC41NDc0IDM4LjE4NTkgMTguNjgyOCAzOC41ODggMTguNjgyOEMzOC45ODkzIDE4LjY4MjggMzkuMzI3OSAxOC41NDc4IDM5LjU5NTggMTguMjgxOEMzOS44NjQxIDE4LjAxNjEgNDAgMTcuNjc5NCA0MCAxNy4yODAxVjEyLjI2MTVDNDAgMTEuMDUyNyAzOS43MTA2IDkuOTM4MjUgMzkuMTM5IDguOTQ5OThDMzguNTY3NCA3Ljk2MjU0IDM3Ljc4MTIgNy4xNzQzNSAzNi44MDIxIDYuNjA2MjhaIiBmaWxsPSIjOTk5OTk5Ii8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNjAuNzEzNyA3LjExNzY1QzU5Ljg1NjIgNi4yMTAyMSA1OC43MTg1IDUuNzUgNTcuMzMxOCA1Ljc1QzU2LjQ2NDIgNS43NSA1NS42NjIgNS45MTc2NiA1NC45NDg4IDYuMjQ3OTRDNTQuMzM4MiA2LjUzMTY5IDUzLjgwODEgNi45MTIyNyA1My4zNjg4IDcuMzgxNzFDNTIuOTgyMyA2LjkwMDk1IDUyLjUwODQgNi41MTc4NiA1MS45NTYgNi4yNDAzOUM1MS4zMDkgNS45MTUxNCA1MC41Njk3IDUuNzUgNDkuNzU5NSA1Ljc1QzQ5LjA5MjcgNS43NSA0OC40NjM5IDUuODY2NTIgNDcuODkgNi4wOTU3OUM0Ny40NjU5IDYuMjY1OTYgNDcuMDgwNiA2LjQ4ODEgNDYuNzQwOSA2Ljc1OTdDNDYuNjcwNCA2LjU2OSA0Ni41NjExIDYuNDAzMDIgNDYuNDEzNCA2LjI2MjE5QzQ2LjE1MjYgNi4wMTE5NiA0NS44MTcxIDUuODg1OCA0NS40MTY3IDUuODg1OEM0NS4wMTYyIDUuODg1OCA0NC42NzY5IDYuMDE1NzMgNDQuNDA4MSA2LjI3MzA4QzQ0LjEzNzIgNi41MzI1MyA0NCA2Ljg3NTgxIDQ0IDcuMjkyNDNWMTcuMzQyNUM0NCAxNy43NDMyIDQ0LjEzNjMgMTguMDgxNSA0NC40MDUxIDE4LjM0NzJDNDQuNjczNSAxOC42MTQ2IDQ1LjAxNDEgMTguNzUgNDUuNDE2NyAxOC43NUM0NS44MzU3IDE4Ljc1IDQ2LjE4MDkgMTguNjEzNCA0Ni40NDM0IDE4LjM0MzlDNDYuNzAyMSAxOC4wNzc3IDQ2LjgzMzMgMTcuNzQwNyA0Ni44MzMzIDE3LjM0MjVWMTAuOTc0MUM0Ni44MzMzIDEwLjE5MDggNDcuMDYwMyA5LjU2NzkzIDQ3LjUyNjIgOS4wN0M0Ny45ODc5IDguNTc3OTMgNDguNTY5NCA4LjMzOTAyIDQ5LjMwNSA4LjMzOTAyQzUwLjAxMjIgOC4zMzkwMiA1MC41NTgzIDguNTQ2MDcgNTAuOTczNiA4Ljk3MjM0QzUxLjM4NTggOS4zOTU2NyA1MS41OTQ3IDEwLjAzODYgNTEuNTk0NyAxMC44ODM2VjE3LjM0MjVDNTEuNTk0NyAxNy43NDMyIDUxLjczMSAxOC4wODExIDUxLjk5OTkgMTguMzQ3MkM1Mi4yNjc4IDE4LjYxNDYgNTIuNjA4NCAxOC43NSA1My4wMTE0IDE4Ljc1QzUzLjQzIDE4Ljc1IDUzLjc3NTYgMTguNjEzNCA1NC4wMzczIDE4LjM0NDdDNTQuMjk2NCAxOC4wNzg1IDU0LjQyNzYgMTcuNzQyIDU0LjQyNzYgMTcuMzQyNVYxMC45NzQxQzU0LjQyNzYgMTAuMTkwOCA1NC42NTQ3IDkuNTY3OTMgNTUuMTIwMSA5LjA3QzU1LjU4MTggOC41Nzc5MyA1Ni4xNTY2IDguMzM5MDIgNTYuODc2NSA4LjMzOTAyQzU3LjU4MzggOC4zMzkwMiA1OC4xMjk4IDguNTQ2MDcgNTguNTQ1MSA4Ljk3Mjc2QzU4Ljk1NzQgOS4zOTQ4MyA1OS4xNjYzIDEwLjAzODIgNTkuMTY2MyAxMC44ODM2VjE3LjM0MjVDNTkuMTY2MyAxNy43NDMyIDU5LjMwMjYgMTguMDgxMSA1OS41NzE0IDE4LjM0NzJDNTkuODM5OCAxOC42MTQ2IDYwLjE3OTUgMTguNzUgNjAuNTgyOSAxOC43NUM2MS4wMDI0IDE4Ljc1IDYxLjM0NzYgMTguNjEzNCA2MS42MDk2IDE4LjM0NDNDNjEuODY4OCAxOC4wNzgxIDYyIDE3Ljc0MTEgNjIgMTcuMzQyNVYxMC44ODM2QzYyIDkuMjg4NzkgNjEuNTY3IDguMDIxNzMgNjAuNzEzNyA3LjExNzY1WiIgZmlsbD0iIzk5OTk5OSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTczLjIyNDIgMTguNzVDNjguNDU4MSAxOC43NSA2NSAxNC45NzQzIDY1IDkuNzcxNTVDNjUgNC42MDk2OCA2OC40NjE5IDAuODIyNTEgNzMuMjM3MiAwLjc1NDMwNUM3My41NTIxIDAuNzQwODI4IDc1LjAwOTcgMC43MTkxODIgNzYuNjA5MyAxLjM3NDY4Qzc3LjM3MjMgMS42ODc1MiA3Ny43MjkzIDIuNTQwMjcgNzcuNDA2IDMuMjc4NjhDNzcuMDgzMSA0LjAxNzQ5IDc2LjIwMTMgNC4zNjI1OSA3NS40NDA1IDQuMDUwOThDNzQuMzg3MSAzLjYxODQ3IDczLjM4ODEgMy42NTY4NiA3My4zNzg0IDMuNjU2ODZDNzMuMzUzMSAzLjY1ODUgNzMuMzI3NCAzLjY1OTMxIDczLjMwMTcgMy42NjAxM0M2OS42NTg2IDMuNjk5MzQgNjcuOTk5MSA2Ljg1NTUyIDY3Ljk5OTEgOS43NzE1NUM2Ny45OTkxIDEyLjc5MzggNjkuNjE0NyAxNS44NDQyIDczLjIyNDIgMTUuODQ0MkM3Ni40NDQ1IDE1Ljg0NDIgNzcuNzIzIDE1LjA2OTggNzguNDc4OCAxMC43MjMxTDc5LjA5MzcgNy4zNDcyNEM3OS45NDYgMy4yOTc4NyA4Mi45NDg1IDAuOTk2OSA4Ny4zMzkgMC45OTY5QzkwLjg5MTUgMC45OTY5IDk0LjczOTUgMy42NDUwMiA5NC44NzQgOC41NTI0NUM5NC44NzY1IDguNTg1OTQgOTUuMDQ4NSAxMi42NzgyIDkxLjY3NjQgMTUuNjM5Mkg5My41MDA3Qzk0LjMyODUgMTUuNjM5MiA5NSAxNi4yODk3IDk1IDE3LjA5MTlDOTUgMTcuODk0NCA5NC4zMjg1IDE4LjU0NSA5My41MDA3IDE4LjU0NUg4My44OTUyQzgzLjA5NTIgMTguNTQ1IDgyLjQzNTUgMTcuOTM1NiA4Mi4zOTcyIDE3LjE2MTNDODIuMzU5MiAxNi4zODY5IDgyLjk1NjEgMTUuNzE5MiA4My43NTI3IDE1LjY0NTNDODcuMjc3IDE1LjMxOTQgODkuNzA2NiAxNC4wNjE5IDkwLjk3MzMgMTEuOTA4M0M5MS45MzM1IDEwLjI3NjggOTEuODc3OCA4LjY3NzQzIDkxLjg3NyA4LjY2MTA5QzkxLjc5MDYgNS41MjczNyA4OS41Mjk2IDMuOTAzMTMgODcuMzM5IDMuOTAzMTNDODQuMzgwNCAzLjkwMzEzIDgyLjU5NzggNS4yNDUxNiA4Mi4wNDA2IDcuODg5NjFMODEuNDM0OCAxMS4yMTY5QzgwLjQ5MjMgMTYuNjM0OSA3OC4xODk2IDE4Ljc1IDczLjIyNDIgMTguNzVaIiBmaWxsPSIjOTk5OTk5Ii8+Cjwvc3ZnPgo=">
+						</a>
+						<p class="mb-0 small text-muted">주식회사 토르카 | 대표자: 황태용 | 사업자등록번호: 286-88-00238
+							<a class="js-global-footer-business-license-link" href="http://www.ftc.go.kr/bizCommPop.do?wrkr_no=2868800238&amp;apv_perm_no=" target="_blank">사업자정보확인</a><br>
+							주소: 서울특별시 강남구 테헤란로 124 4층 |<br>
+							통신판매업신고: 제2019-서울강남-04914호 | 개인정보보호책임자: 황태용
+						</p>
+						<p class="small text-muted">Copyright TeamO2 Co., Ltd. All rights reserved.</p>
+						<p class="small text-muted mt-4 mb-0">주식회사 토르카는 통신판매중개자로서 토르카의 거래당사자가 아니며 상품정보, 거래조건 및 거래에 관련한 의무와 책임은 각 판매자에게 있습니다.</p>
+					</div>
+					<div class="col-lg-3 offset-lg-1">
+						<div class="text-14 text-muted mt-5 mt-lg-0">고객센터</div>
+						<h4 class="js-global-footer-btn-custom-cs-tel js-txt-custom-cs-tel dc-inline-block color-blue font-weight-bold my-3" role="button">010-0000-0000</h4>
+						<div class="small text-muted">매일(공휴일 포함) 오전 9시 ~ 오후 6시<br>점심시간 오후 12시30분 ~ 1시30분 (1시간)</div>
+						<div class="small text-muted">이메일 contact@example.com</div>
+					</div>
+				</div>
+				<hr class="my-5">
+				<div class="row">
+					<div class="col">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+   </div>
+   
+<script>
+    
+ 
+ 
+  //데이트피커
+$.datepicker.regional['ko'] = {
+    changeMonth: false, 
+     dayNames: ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'],
+     dayNamesMin: ['월', '화', '수', '목', '금', '토', '일'], 
+     monthNamesShort: ['1','2','3','4','5','6','7','8','9','10','11','12'],
+     monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    dateFormat: "yy/mm/dd",
+    minDate:1,
+     maxDate:31,
+};
+  
+$.datepicker.setDefaults($.datepicker.regional['ko']);
+var currentDate = new Date();
+currentDate.setDate(currentDate.getDate()+1);
+$('#checkin_date').datepicker();
+$("#checkout_date").datepicker( "option", "minDate", 31 );
+$('#checkin_date').datepicker("option", "onClose", function ( selectedDate ) {
+$("#checkout_date").datepicker( "option", "minDate", selectedDate );
+});
+$( "#checkin_date" ).datepicker( "setDate", currentDate);
+$('#checkout_date').datepicker();
+$('#checkout_date').datepicker("option", "minDate", $("#checkin_date").val());
+$('#checkout_date').datepicker("option", "onClose", function ( selectedDate ) {
+      
+   $("#checkin_date").datepicker( "option", "maxDate", selectedDate );
+});
+$( "#checkout_date" ).datepicker( "setDate", 2);
+
+//머무르는 기간 함수
+function staydate(){
+   var checkin_month=$('#checkin_date').val().substring(5,7);
+   var checkin_day=$('#checkin_date').val().substring(8,10);
+   var checkout_month=$('#checkout_date').val().substring(5,7);
+   var checkout_day=$('#checkout_date').val().substring(8,10);
+   var imsi=Number(checkout_day); //형변환 임시변수
+   var leftmargin=0; //슬라이드 마진 변수
+   
+   if(checkin_month!=checkout_month){
+      if(checkin_month=='01'||checkin_month=='03'){
+         return 31-checkin_day+imsi;
+      }else if(checkin_month=='02'){
+         if($('#checkin_date').val().substring(0,4)%400==0){
+            return 29-checkin_day+imsi;
+         }else{
+            return 28-checkin_day+imsi;
+         }
+      }else{
+         return 30-checkin_day+imsi;
+      }
+   }else{
+      return checkout_day-checkin_day;
+   }
+
+}
+
+var $input = $("#checkin_date");    
+$("#checkin_date").on('input', function() {
+   carcur();
+});
+
+var $input = $("#checkout_date");    
+$("#checkout_date").on('input', function() {
+   carcur();
+});
+
+(function ($) {
+    var originalVal = $.fn.val;
+    $.fn.val = function (value) {
+        var res = originalVal.apply(this, arguments);
+        if (this.is('input:text') && arguments.length >= 1) {
+            // this is input type=text setter
+            this.trigger("input");
+        }
+        return res;
+    };
+})(jQuery);
+
+//계산기 기능
+function carcur(){
+   
+   var days=staydate();
+   
+   $('#days').val(days+1);
+   
+   if(days==0)
+      days=0;
+   $('.stay_date').text("대여기간 : "+ (days+1) + "일");
+   
+}
+
+
+</script>
+
+</body>
+</html>
+
+

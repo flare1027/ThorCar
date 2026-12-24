@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>비밀번호 찾기 결과</title>
+    
+<link rel="stylesheet" href="https://static.msscdn.net/ui/build/m/css/common.css?202109021605">
+<link rel="stylesheet" href="https://static.msscdn.net/ui/build/m/css/login.css?202109021605">
+<style>
+
+.fuSBOR {
+
+    display: flex;
+    -webkit-box-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    justify-content: center;
+    height: 50px;
+    position: relative;
+    font-size: 16px;
+    
+}
+
+</style>
+<script type="text/javascript">
+	
+	function sendIt() {
+		
+		var f = document.myForm;
+		
+		str = f.pwd.value;
+		if(!f.pwd.value){
+			alert("새비밀번호를 입력하세요!!")
+			f.pwd.focus();
+			return;
+		}
+		f.pwd.value = str;
+		
+		if(!f.pwd2.value){
+			alert("비밀번호를 확인해주세요!!")
+			f.pwd2.focus();
+			return;
+		}
+		
+		alert("비밀번호가 변경되었습니다.");
+		f.action = "/update_Pwd.action";
+		f.submit();
+		
+	}
+	
+	function check_pwd(){
+		 
+		
+	    var pwd = document.getElementById('pwd').value;
+	    var SC = ["!","@","#","$","%","^","&","*","~"];
+	    var EN = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z",
+	    		  "A","B","C","D","D","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+	    var check_SC = 0;
+		var check_EN = 0;
+		
+	    if(pwd.length < 8 || pwd.length > 50){
+	        window.alert('비밀번호는 8글자 이상 입력해주세요.');
+	        document.getElementById('pwd').value='';
+	    }
+	    for(var i=0;i<SC.length;i++){
+	        if(pwd.indexOf(SC[i]) != -1){
+	            check_SC = 1;
+	        }
+	    }
+	    if(check_SC == 0){
+	        window.alert('!,@,#,$,%,^,&,*,~ 의 특수문자가 들어가 있지 않습니다.')
+	        document.getElementById('pwd').value='';
+	    }
+	    for(var i=0;i<EN.length;i++){
+	        if(pwd.indexOf(EN[i]) != -1){
+	            check_EN = 1;
+	        }
+	    }
+	    if(check_EN == 0){
+	        window.alert('알파벳을 포함해 작성 해주세요.')
+	        document.getElementById('pwd').value='';
+	    }
+	    if(document.getElementById('pwd').value !='' && document.getElementById('pwd2').value!=''){
+	        if(document.getElementById('pwd').value==document.getElementById('pwd2').value){
+	            document.getElementById('check').innerHTML='비밀번호가 일치합니다.'
+	            document.getElementById('check').style.color='blue';
+	        }
+	        else{
+	            document.getElementById('check').innerHTML='비밀번호가 일치하지 않습니다.';
+	            document.getElementById('check').style.color='red';
+	        }
+	    }
+	}
+</script>
+
+</head>
+<body class="vsc-initialized">
+<form action="" method="post" name="myForm">
+<!-- WRAPPER -->
+<div class="musinsa-wrapper wrapper-member devicePC">
+	<div id="commonLayoutHeader">
+    	<div class="common-layout__sc-1q47zu5-1 fhWAHi">
+       		<h2 class="common-layout__sc-wllrag-0 fuSBOR">비밀번호 찾기 결과</h2>
+        </div>
+    </div>	
+       
+    <!-- Member -->
+    <div class="n-member-area">
+    	<div class="layer-certify find-id-multi">
+       		<div class="txt-certify-alert">
+	       		<p class="alert" th:text ="${head_message}"></p>
+               	<div class="n-form-set" style="margin-top: 10px;">
+                   	<div class="n-form-icon">
+                       	<input type="password" class="n-input input" onchange="check_pwd()" id="pwd" name="pwd" placeholder="새비밀번호(숫자,영문,특수문자 조합 최소8자)">
+                   	</div>
+                </div>
+                <div class="n-form-set" style="margin-top: 10px;">
+                	<div class="n-form-icon">
+                       	<input type="password" class="n-input input" id="pwd2" onchange="check_pwd()" name="pwd2" placeholder="비밀번호 확인">
+                       	<span id="check"></span>
+                       	
+                   	</div>
+                </div>
+         	</div>
+            <!-- ------------------ -->
+           	<div class="member-btn">
+           		<input type="hidden" name="id" th:value="${dto.id}" />
+            	<button type="submit" class="n-btn btn-primary" onclick="sendIt();">비밀번호 변경</button>
+	        </div>
+	    </div>
+    </div>	
+</div>
+</form>	
+</body>
+</html>

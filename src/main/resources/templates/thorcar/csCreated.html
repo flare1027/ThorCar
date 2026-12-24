@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0 shrink-to-fit=no">
+<meta name="description" content="">
+<meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+<meta name="generator" content="Jekyll v3.8.6">
+<title>고객 게시판</title>
+
+<link rel="canonical" href="https://getbootstrap.com/docs/4.4/examples/checkout/">
+
+<!-- Bootstrap core CSS -->
+<link href="/docs/4.4/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+<!-- Favicons -->
+<link rel="apple-touch-icon" href="/docs/4.4/assets/img/favicons/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="/docs/4.4/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/docs/4.4/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="manifest" href="/docs/4.4/assets/img/favicons/manifest.json">
+<link rel="mask-icon" href="/docs/4.4/assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+<link rel="icon" href="/docs/4.4/assets/img/favicons/favicon.ico">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+<link rel="stylesheet" type="text/css" href="https://carmore.kr/home/css/styles.bundle.css?da88f0b72db384d6084d"/>
+<link rel="stylesheet" href="https://www.hyundai.com/etc/designs/hyundai/kr/commonlibs.css" type="text/css">
+<link rel="stylesheet" href="https://www.hyundai.com/etc/designs/hyundai/kr/ko/clientlibs/publish.css" type="text/css">
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+<meta name="msapplication-config" content="/docs/4.4/assets/img/favicons/browserconfig.xml">
+<meta name="theme-color" content="#563d7c">
+
+<script type="text/javascript">
+
+function isValidEmail(email) {
+	var format = /^((\w|[\-\.])+)@((\w|[\-\.])+)\.([A-Za-z]+)$/;
+    if (email.search(format) != -1)
+        return true; //올바른 포맷 형식
+    return false;
+}
+
+String.prototype.trim = function() {
+		var TRIM_PATTERN = /(^\s*)|(\s*$)/g;
+		return this.replace(TRIM_PATTERN, "");
+}
+
+function sendIt() {
+    f = document.myForm;
+  /*   
+    str = f.subject.value;
+    str = str.trim();
+    if(!str) {
+        alert("제목을 입력하세요 !!!");
+        f.subject.focus();
+        return;
+    }
+    f.subject.value = str;
+
+    str = f.upload.value;
+    if(!str) {
+        alert("이미지 파일을 선택 하세요 !!!");
+        f.upload.focus();
+        return;
+    } */
+    
+    f.action="/csWrite.action";
+    f.submit();
+}
+</script>
+
+
+</head>
+<body>
+
+<main id="content" role="main"></main>
+
+	<!-- 맨위상단메뉴고정 -->
+	<header th:replace="thorcar/header::headerFragment"></header>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<body class="bg-light">
+    <div class="container">
+  <div class="py-5 text-center">
+    <p class="lead">고객 후기 등록</p>
+    <h2>　</h2>
+  </div>
+<br>
+<br>
+<br>
+  
+
+   <div class="container">
+            <div class="row">
+                <!-- Blog entries-->
+                <div class="col-sm">
+      <form class="needs-validation" novalidate=""  method="post"  enctype="multipart/form-data" name="myForm"> 
+      <h2 class="mb-3">게시판</h2>
+      
+      <label for="firstName">제&nbsp;&nbsp;&nbsp;&nbsp;목</label>
+      <div class="center">
+      <input type="text" name="subject" class="form-control" placeholder="">
+      
+         <div class="invalid-feedback">
+           Valid first name is required.
+         </div>
+       
+       </div>
+       <br>
+        
+
+        <div class="mb-3">
+          <label for="username">작성자</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+             
+            </div>
+            <input type="text" class="form-control" id="name" name="name" placeholder="성함을 입력해주세요" required="">
+            <div class="invalid-feedback" style="width: 100%;">
+              Your username is required.
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email">Email </label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com">
+          <div class="invalid-feedback">
+            Please enter a valid email address for shipping updates.
+          </div>
+        </div>
+
+        <div class="mb-3">
+         <div class="form-group">
+          <label for="exampleFormControlTextarea1">내용입력</label>
+           <textarea class="form-control" name="content" id="exampleFormControlTextarea1" rows="3" placeholder="내용을 입력해주세요" ></textarea>
+           
+          <div class="invalid-feedback">
+            Please enter your shipping address.
+          </div>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label for="password">패스워드</label>
+          <input type="password" class="form-control" name="password" placeholder="게시물 등록 및 수정시 필요하니 꼭 기입해주시길 바랍니다">
+        </div>
+        
+         <div class="input-group">
+         <tr class="n-same-row">
+			  <th scope="row">&nbsp;&nbsp;파&nbsp;&nbsp;&nbsp;일</th>
+					<td  width="80%" style="padding-left: 10px;">
+					<input type="file" name="imagefile"/><br/>
+					<span id="file_message" style="display: none; color: red; font-weight: bold;"></span>
+					</td>
+					</tr>
+					<tr><td colspan="2" height="0.2" bgcolor="#dbdbdb" ></td></tr>
+			</div>
+			
+		
+         
+         
+		<br>
+
+        <div class="row">
+          <div class="col-md-1 mb-4">
+		 	<input type="submit" value=" 등록하기 " class="btn btn-primary btn-sm" onclick="sendIt();"/>
+          </div>
+          
+          <div class="col-md-1 mb-4">
+          	<input type="reset" value=" 다시입력 " class="btn btn-primary btn-sm" onclick="document.myForm.subject.focus();"/>
+          </div>
+          
+          <div class="col-md-1 mb-4">
+           	<input type="button" value=" 작성취소 " class="btn btn-primary btn-sm" onclick="location='/csBoard.action'"/>
+          </div>
+         
+        </div>
+         </form>   
+        
+	
+	
+	</div>
+        
+     
+     
+    </div>
+  </div>
+
+  <footer class="my-5 pt-5 text-muted text-center text-small">
+    <p class="mb-1"></p>
+    <ul class="list-inline">
+      <li class="list-inline-item"><a href="#">Privacy</a></li>
+      <li class="list-inline-item"><a href="#">Terms</a></li>
+      <li class="list-inline-item"><a href="#">Support</a></li>
+    </ul>
+  </footer>
+</div>
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+      <script>window.jQuery || document.write('<script src="/docs/4.4/assets/js/vendor/jquery.slim.min.js"><\/script>')</script><script src="/docs/4.4/dist/js/bootstrap.bundle.min.js" integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous"></script>
+        <script src="form-validation.js"></script>
+
+</body>
+</html>
